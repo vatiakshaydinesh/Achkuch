@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa & Akshay — 08.01.2027</title>
+<style>
+  :root{
+    --cream:#f7f1e6;
+    --cream-2:#efe6d3;
+    --ink:#3a2f22;
+    --gold:#9c7a3c;
+    --maroon:#8c2b3a;
+    --line: rgba(58,47,34,0.18);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Georgia", "Times New Roman", serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    text-align:center;
+    padding:90px 24px 70px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero .tagline{
+    font-style:italic;
+    color:var(--gold);
+    font-size:1.05rem;
+    margin-bottom:28px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,6vw,4.2rem);
+    margin:0 0 10px;
+    font-weight:400;
+    letter-spacing:1px;
+  }
+  .hero .date-line{
+    font-size:1.1rem;
+    color:var(--maroon);
+    margin-bottom:40px;
+  }
+
+  /* countdown */
+  .countdown{
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    flex-wrap:wrap;
+  }
+  .countdown .unit{
+    min-width:80px;
+  }
+  .countdown .num{
+    font-size:2.4rem;
+    color:var(--maroon);
+    display:block;
+  }
+  .countdown .label{
+    font-size:0.8rem;
+    letter-spacing:1px;
+    color:var(--ink);
+    opacity:0.7;
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{
+    padding:70px 24px;
+    border-bottom:1px solid var(--line);
+  }
+  section:last-of-type{border-bottom:none;}
+  h2{
+    text-align:center;
+    font-weight:400;
+    font-size:2rem;
+    margin:0 0 36px;
+    color:var(--ink);
+  }
+
+  /* ---------- WELCOME ---------- */
+  .welcome p{
+    max-width:640px;
+    margin:0 auto;
+    text-align:center;
+    font-size:1.1rem;
+  }
+
+  /* ---------- PHOTOS ---------- */
+  .photo-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+  }
+  .photo-grid div{
+    aspect-ratio:3/4;
+    background:var(--cream-2);
+    border:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold);
+    font-size:0.85rem;
+    text-align:center;
+    padding:10px;
+  }
+  .photo-grid div:nth-child(2),
+  .photo-grid div:nth-child(5){
+    grid-row: span 2;
+  }
+  @media(max-width:640px){
+    .photo-grid{grid-template-columns:repeat(2,1fr);}
+    .photo-grid div:nth-child(2),
+    .photo-grid div:nth-child(5){grid-row:span 1;}
+  }
+
+  /* ---------- EVENT DETAILS ---------- */
+  .event-card{
+    max-width:600px;
+    margin:0 auto;
+    text-align:center;
+    background:var(--cream-2);
+    border:1px solid var(--line);
+    padding:36px 28px;
+  }
+  .event-card .big-date{
+    font-size:2rem;
+    color:var(--maroon);
+    margin:4px 0 14px;
+  }
+  .event-card .venue{
+    font-size:1.1rem;
+    margin-bottom:6px;
+  }
+  .event-card a.map-link{
+    color:var(--gold);
+    text-decoration:underline;
+  }
+  .event-card .time-note{
+    margin-top:18px;
+    font-size:0.95rem;
+    opacity:0.85;
+  }
+
+  /* ---------- PROGRAM TIMELINE ---------- */
+  .timeline{
+    max-width:560px;
+    margin:0 auto;
+  }
+  .timeline .item{
+    display:flex;
+    gap:20px;
+    padding:18px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .timeline .item:last-child{border-bottom:none;}
+  .timeline .time{
+    min-width:90px;
+    color:var(--maroon);
+    font-weight:bold;
+  }
+  .timeline .what{flex:1;}
+
+  /* ---------- MUSIC ---------- */
+  .music-embed{
+    max-width:500px;
+    margin:0 auto;
+  }
+  .music-embed iframe{
+    width:100%;
+    border-radius:8px;
+    border:none;
+  }
+
+  /* ---------- SHARE PHOTOS ---------- */
+  .share-box{
+    text-align:center;
+  }
+  .share-box a.btn{
+    display:inline-block;
+    margin-top:16px;
+    padding:14px 32px;
+    background:var(--maroon);
+    color:var(--cream);
+    text-decoration:none;
+    letter-spacing:0.5px;
+    font-family:inherit;
+  }
+
+  footer{
+    text-align:center;
+    padding:50px 24px;
+    font-style:italic;
+    color:var(--gold);
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="tagline">We found our favourite person. We decided to keep them. Forever.</div>
+    <h1>Santa &amp; Akshay</h1>
+    <div class="date-line">08th January 2027 &middot; Pearlview Regency, Thalassery</div>
+
+    <div class="countdown" id="countdown">
+      <div class="unit"><span class="num" id="cd-days">--</span><span class="label">DAYS</span></div>
+      <div class="unit"><span class="num" id="cd-hours">--</span><span class="label">HOURS</span></div>
+      <div class="unit"><span class="num" id="cd-mins">--</span><span class="label">MINUTES</span></div>
+      <div class="unit"><span class="num" id="cd-secs">--</span><span class="label">SECONDS</span></div>
+    </div>
+  </div>
+
+  <!-- ================= WELCOME ================= -->
+  <section class="welcome">
+    <div class="wrap">
+      <h2>Welcome</h2>
+      <!-- EDIT: replace with your own welcome note -->
+      <p>
+        We can't wait to celebrate with the people who mean the most to us.
+        This little corner of the internet has everything you need to know
+        about the big day — when to arrive, where to be, and how to share
+        in the memories with us. Thank you for being part of our story.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= PHOTOS ================= -->
+  <section class="photos">
+    <div class="wrap">
+      <h2>Us</h2>
+      <!-- EDIT: replace each div with <img src="your-photo.jpg"> -->
+      <div class="photo-grid">
+        <div>photo 1</div>
+        <div>photo 2 (tall)</div>
+        <div>photo 3</div>
+        <div>photo 4</div>
+        <div>photo 5 (tall)</div>
+        <div>photo 6</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EVENT DETAILS ================= -->
+  <section class="event">
+    <div class="wrap">
+      <h2>The Celebration</h2>
+      <div class="event-card">
+        <div>THE MOMENT OF UNION</div>
+        <div class="big-date">08.01.2027 &middot; 11:30 AM</div>
+        <div class="venue">Pearlview Regency, Venus Corner, Thalassery</div>
+        <!-- EDIT: paste your real Google Maps link -->
+        <a class="map-link" href="https://maps.google.com" target="_blank">View on Google Maps</a>
+        <div class="time-note">Kindly grace us with your presence by 11:00 AM, as we begin the celebration together.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROGRAM ================= -->
+  <section class="program">
+    <div class="wrap">
+      <h2>Program</h2>
+      <!-- EDIT: update times/items to match your actual schedule -->
+      <div class="timeline">
+        <div class="item"><div class="time">11:00 AM</div><div class="what">Guests arrive</div></div>
+        <div class="item"><div class="time">11:30 AM</div><div class="what">The Moment of Union (ceremony)</div></div>
+        <div class="item"><div class="time">1:00 PM</div><div class="what">Lunch</div></div>
+        <div class="item"><div class="time">4:00 PM</div><div class="what">Reception</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MUSIC ================= -->
+  <section class="music">
+    <div class="wrap">
+      <h2>Our Playlist</h2>
+      <div class="music-embed">
+        <!-- EDIT: replace the src URL with your Spotify playlist's embed link
+             (Spotify app > Share > Embed playlist > copy the src from the <iframe>) -->
+        <iframe src="https://open.spotify.com/embed/playlist/YOUR_PLAYLIST_ID" height="352" allow="encrypted-media"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SHARE PHOTOS ================= -->
+  <section class="share">
+    <div class="wrap share-box">
+      <h2>Share Your Photos</h2>
+      <p>Captured a moment from the day? We'd love to see it.</p>
+      <!-- EDIT: replace href with your Google Photos / GuestPix / shared album link -->
+      <a class="btn" href="#" target="_blank">Add Your Photos</a>
+    </div>
+  </section>
+
+  <footer>
+    With love, Santa &amp; Akshay
+  </footer>
+
+<script>
+  // Countdown to Jan 8, 2027, 11:30 AM IST (ceremony time)
+  // EDIT: adjust the date/time or timezone offset if needed
+  var targetDate = new Date("2027-01-08T11:30:00+05:30").getTime();
+
+  function updateCountdown(){
+    var now = new Date().getTime();
+    var distance = targetDate - now;
+
+    if (distance < 0){
+      document.getElementById("countdown").innerHTML = "<div class='unit'><span class='num'>It's today!</span></div>";
+      return;
+    }
+
+    var days = Math.floor(distance / (1000*60*60*24));
+    var hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+    var mins = Math.floor((distance % (1000*60*60)) / (1000*60));
+    var secs = Math.floor((distance % (1000*60)) / 1000);
+
+    document.getElementById("cd-days").textContent = days;
+    document.getElementById("cd-hours").textContent = hours;
+    document.getElementById("cd-mins").textContent = mins;
+    document.getElementById("cd-secs").textContent = secs;
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
